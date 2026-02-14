@@ -7,9 +7,8 @@ interface Props {
 }
 
 // Configurable start date - Ngày đầu tiên hai bạn nói chuyện/gặp gỡ
-// Format: Year, Month - 1, Day (Tháng trong JS tính từ 0)
-// Ví dụ: 20/12/2025 -> new Date(2025, 11, 20)
-const START_DATE = new Date(2026, 0, 16); // Thay đổi ngày này theo ngày thực tế
+// Format: Year, Month - 1, Day, Hour, Minute
+const START_DATE = new Date(2026, 1, 14, 2, 25); 
 
 const calcDiff = () => {
   const now = new Date();
@@ -63,15 +62,15 @@ const PhaseTimeline = ({ onNext }: Props) => {
       <p className="text-xs text-muted-foreground">
         Từ cái ngày định mệnh ấy:
       </p>
-      <p className="text-xs text-primary/60 mt-1">
-        {START_DATE.toLocaleDateString("vi-VN")}
+      <p className="text-sm font-medium text-primary mt-1 neon-text-pink">
+        2:25 AM - 14 tháng 02 năm 2026
       </p>
 
       {/* Live counter */}
-      <div className="glass rounded-2xl px-5 py-4">
+      <div className="glass neon-border rounded-2xl px-5 py-4 shadow-[0_0_20px_rgba(236,72,153,0.15)]">
         <div className="flex items-center gap-1 text-xs text-muted-foreground mb-3 justify-center">
-          <Clock className="h-3 w-3" />
-          <span>Đã dính nhau được</span>
+          <Clock className="h-3 w-3 text-primary animate-pulse" />
+          <span className="neon-text-pink">Đã dính nhau được</span>
         </div>
         <div className="grid grid-cols-6 gap-3">
           <TimeUnit value={time.years} label="Năm" />

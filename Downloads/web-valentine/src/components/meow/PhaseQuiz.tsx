@@ -139,11 +139,11 @@ const PhaseQuiz = ({ onComplete }: Props) => {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: -200, opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeInOut" }}
-            className="glass w-full rounded-2xl p-5"
+            className="glass neon-border w-full rounded-2xl p-5 shadow-[0_0_20px_rgba(236,72,153,0.15)]"
           >
             <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
-              <FlaskConical className="h-4 w-4" />
-              <span>{current + 1}/{LDR_QUIZ_DATA.length}</span>
+              <FlaskConical className="h-4 w-4 text-primary animate-pulse" />
+              <span className="neon-text-pink">{current + 1}/{LDR_QUIZ_DATA.length}</span>
               <Sparkles className="ml-auto h-3 w-3 text-primary/50" />
             </div>
             <p className="mb-5 text-base font-semibold text-foreground">{q.question}</p>
@@ -155,12 +155,12 @@ const PhaseQuiz = ({ onComplete }: Props) => {
                   whileTap={{ scale: 0.95 }}
                   onClick={() => selectAnswer(i)}
                   disabled={selectedAnswer !== null}
-                  className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition-colors ${
+                  className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition-all ${
                     selectedAnswer === i
-                      ? "border-primary bg-primary/20 text-primary"
+                      ? "border-primary bg-primary/20 text-primary shadow-[0_0_10px_var(--primary)]"
                       : selectedAnswer !== null
                       ? "border-primary/10 bg-card/20 text-muted-foreground opacity-50"
-                      : "border-primary/15 bg-card/40 text-foreground hover:border-primary/40 hover:bg-primary/10"
+                      : "border-primary/15 bg-card/40 text-foreground hover:border-primary/40 hover:bg-primary/10 hover:shadow-[0_0_8px_rgba(236,72,153,0.3)]"
                   }`}
                 >
                   <span>{opt}</span>

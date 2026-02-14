@@ -131,7 +131,7 @@ const PhaseLetter = ({ name, onReplay }: Props) => {
       particleCount: 150,
       spread: 100,
       origin: { y: 0.7 },
-      colors: ["#FF4081", "#FF80AB", "#FFFFFF", "#00FF41"],
+      colors: ["#FF4081", "#FF80AB", "#FFFFFF", "#FF00FF"],
     });
   };
 
@@ -333,7 +333,7 @@ const PhaseLetter = ({ name, onReplay }: Props) => {
                       particleCount: 200,
                       spread: 120,
                       origin: { y: 0.5 },
-                      colors: ["#FF4081", "#FF80AB", "#FFFFFF", "#00FF41"],
+                      colors: ["#FF4081", "#FF80AB", "#FFFFFF", "#FF00FF"],
                     });
                     setTimeout(() => setWishSent(true), 500);
                   }}
