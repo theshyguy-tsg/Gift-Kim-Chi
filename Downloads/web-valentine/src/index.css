@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Electric Pastel Pink Theme */
+    --background: 325 50% 10%; /* Deep Pink/Purple background */
+    --foreground: 325 30% 98%; /* Soft Pink White */
+
+    --card: 325 40% 13%;
+    --card-foreground: 325 30% 98%;
+
+    --popover: 325 40% 13%;
+    --popover-foreground: 325 30% 98%;
+
+    --primary: 330 100% 70%; /* Electric Pastel Pink */
+    --primary-foreground: 325 60% 10%;
+
+    --secondary: 325 30% 20%;
+    --secondary-foreground: 325 30% 90%;
+
+    --muted: 325 20% 20%;
+    --muted-foreground: 325 20% 70%;
+
+    --accent: 310 100% 75%; /* Brighter Electric Pink/Purple */
+    --accent-foreground: 325 60% 10%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 330 100% 60%;
+    --input: 325 30% 20%;
+    --ring: 330 100% 70%;
+
+    --radius: 1rem;
+
+    --neon-green: 150 100% 60%; /* Keep as secondary accent if needed */
+    --neon-pink: 330 100% 70%;
+    --deep-forest: 325 50% 8%;
+
+    --sidebar-background: 325 40% 10%;
+    --sidebar-foreground: 325 30% 96%;
+    --sidebar-primary: 330 100% 70%;
+    --sidebar-primary-foreground: 325 60% 10%;
+    --sidebar-accent: 325 30% 15%;
+    --sidebar-accent-foreground: 325 30% 96%;
+    --sidebar-border: 325 30% 20%;
+    --sidebar-ring: 330 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Hide all scrollbars */
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area support */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Neon text glow */
+.neon-text {
+  text-shadow:
+    0 0 7px hsl(330 100% 70% / 0.8),
+    0 0 20px hsl(330 100% 70% / 0.5),
+    0 0 40px hsl(330 100% 70% / 0.3);
+}
+
+.neon-text-pink {
+  text-shadow:
+    0 0 7px hsl(310 100% 75% / 0.8),
+    0 0 20px hsl(310 100% 75% / 0.5),
+    0 0 40px hsl(310 100% 75% / 0.3);
+}
+
+/* Neon border glow */
+.neon-border {
+  box-shadow:
+    0 0 10px hsl(330 100% 70% / 0.4),
+    inset 0 0 5px hsl(330 100% 70% / 0.2);
+}
+
+/* Glass card */
+.glass {
+  background: hsl(150 30% 10% / 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(135 100% 50% / 0.15);
+}
+
+/* Reduce blur on low-end mobile */
+@media (max-width: 480px) {
+  .glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+/* Matcha fill animation */
+@keyframes matcha-fill {
+  0% { height: 0%; }
+  100% { height: 100%; }
+}
+
+/* Typing cursor blink */
+@keyframes blink-cursor {
+  0%, 100% { border-color: hsl(135 100% 50%); }
+  50% { border-color: transparent; }
+}
+
+/* Shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  10% { transform: translateX(-4px) rotate(-2deg); }
+  20% { transform: translateX(4px) rotate(2deg); }
+  30% { transform: translateX(-4px) rotate(-1deg); }
+  40% { transform: translateX(4px) rotate(1deg); }
+  50% { transform: translateX(-2px) rotate(-1deg); }
+  60% { transform: translateX(2px) rotate(1deg); }
+  70% { transform: translateX(-1px) rotate(0); }
+  80% { transform: translateX(1px) rotate(0); }
+  90% { transform: translateX(0) rotate(0); }
+}
+
+.animate-shake {
+  animation: shake 0.6s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px hsl(135 100% 50% / 0.3); }
+  50% { box-shadow: 0 0 25px hsl(135 100% 50% / 0.6), 0 0 50px hsl(135 100% 50% / 0.2); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Floating particles */
+@keyframes float-up {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+}
+
+/* Sound wave bars */
+@keyframes sound-wave {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+/* Progress bar glow */
+.progress-glow {
+  box-shadow: 0 0 8px hsl(135 100% 50% / 0.5), 0 0 20px hsl(135 100% 50% / 0.2);
+}
+
+/* Sparkle */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Distance bridge plane */
+@keyframes fly-bridge {
+  0% { left: 10%; }
+  50% { left: 85%; }
+  100% { left: 10%; }
+}
+
+/* Heart burst */
+@keyframes heart-burst {
+  0% { transform: scale(0) translateY(0); opacity: 1; }
+  50% { transform: scale(1.2) translateY(-30px); opacity: 0.8; }
+  100% { transform: scale(0.5) translateY(-60px); opacity: 0; }
+}
+
+/* Equalizer bar */
+@keyframes eq-bar {
+  0%, 100% { height: 3px; }
+  25% { height: 12px; }
+  50% { height: 20px; }
+  75% { height: 8px; }
+}
+
+/* Rising particles */
+@keyframes particle-rise {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Leaf sway */
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-15deg) translateX(0); }
+  50% { transform: rotate(15deg) translateX(10px); }
+}
+
+/* Flip card 3D effect */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Handwritten letter style */
+.handwritten-letter {
+  font-family: 'Kalam', 'Comic Sans MS', 'Comic Neue', cursive;
+  letter-spacing: 0.5px;
+  line-height: 1.8;
+}
